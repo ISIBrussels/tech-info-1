@@ -11,6 +11,7 @@ footer: "[Accueil](../../index.html)"
 
 Introduction à Python
 
+[Syllabus](syllabus_seance_01.html)
 [Quiz](quiz_seance_01.html)
 [Exercices](exercices_seance_01.html)
 
@@ -380,4 +381,4 @@ SyntaxError: '(' was never closed
 - `str` : séquence, indices, concaténation, *f-strings*
 - Lire les messages d'erreur
 
-[Quiz](quiz_seance_01.html) [Exercices](exercices_seance_01.html)
+[Syllabus](syllabus_seance_01.html) [Quiz](quiz_seance_01.html) [Exercices](exercices_seance_01.html)

@@ -11,6 +11,7 @@ footer: "[Accueil](../../index.html)"
 
 Méthodes d'instance de `str`, `list` et `tuple`
 
+[Syllabus](syllabus_seance_05.html)
 [Quiz](quiz_seance_05.html)
 [Exercices](exercices_seance_05.html)
 
@@ -132,4 +133,4 @@ Un tuple n'a pas `append`, `sort`, `reverse`… : il est immuable.
 - `list` mutable : `append`, `extend`, `pop`, `sort`, `reverse`
 - `tuple` : essentiellement `count` et `index`
 
-[Quiz](quiz_seance_05.html) [Exercices](exercices_seance_05.html)
+[Syllabus](syllabus_seance_05.html) [Quiz](quiz_seance_05.html) [Exercices](exercices_seance_05.html)
