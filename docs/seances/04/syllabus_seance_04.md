@@ -2,7 +2,9 @@
 
 <nav class="page-nav">
   <a href="../../index.html">Accueil</a>
-  <a href="cours_seance_04.html">Slides du cours</a>
+  <a href="cours_seance_04.html">Slides</a>
+  <a href="quiz_seance_04.html">Quiz</a>
+  <a href="exercices_seance_04.html">Exercices</a>
 </nav>
 
 ## Objectifs
@@ -137,7 +139,9 @@ selected_numbers = numbers[slice(2, 8, 2)]
 
 <nav class="page-nav">
   <a href="../../index.html">Accueil</a>
-  <a href="cours_seance_04.html">Slides du cours</a>
+  <a href="cours_seance_04.html">Slides</a>
+  <a href="quiz_seance_04.html">Quiz</a>
+  <a href="exercices_seance_04.html">Exercices</a>
 </nav>
 
 <footer class="site-footer"><a href="mailto:shuraux@he2b.be">Sylvain Huraux - HE2B - ISIB</a></footer>

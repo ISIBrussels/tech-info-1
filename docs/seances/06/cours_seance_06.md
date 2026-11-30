@@ -11,6 +11,7 @@ footer: "[Accueil](../../index.html)"
 
 Types `set` et `dict`, fonction `main()`
 
+[Syllabus](syllabus_seance_06.html)
 [Quiz](quiz_seance_06.html)
 [Exercices](exercices_seance_06.html)
 
@@ -186,4 +187,4 @@ Le rôle exact de cette condition sera vu plus tard. **À l'examen** : toujours 
 - `dict` : clefs hashables → valeurs ; `get`, `items`, `update`, `pop`…
 - Script structuré : définitions, puis `main()`, puis `if __name__ == "__main__": main()`
 
-[Quiz](quiz_seance_06.html) [Exercices](exercices_seance_06.html)
+[Syllabus](syllabus_seance_06.html) [Quiz](quiz_seance_06.html) [Exercices](exercices_seance_06.html)

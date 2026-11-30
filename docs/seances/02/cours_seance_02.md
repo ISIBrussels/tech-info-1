@@ -11,6 +11,7 @@ footer: "[Accueil](../../index.html)"
 
 *Casting*, structures conditionnelles, fonctions et constantes
 
+[Syllabus](syllabus_seance_02.html)
 [Quiz](quiz_seance_02.html)
 [Exercices](exercices_seance_02.html)
 
@@ -303,4 +304,4 @@ Un seul chemin : **un `return` par branche**. On peut aussi `return` sans valeur
 - **Fonctions** : `def`, indentation, paramètres ≠ arguments, `return`
 - Variables locales, `pass` ; constantes = convention MAJUSCULES
 
-[Quiz](quiz_seance_02.html) [Exercices](exercices_seance_02.html)
+[Syllabus](syllabus_seance_02.html) [Quiz](quiz_seance_02.html) [Exercices](exercices_seance_02.html)
