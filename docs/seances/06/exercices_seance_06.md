@@ -135,6 +135,16 @@
 
 Écrivez une fonction `rank_by_score(scores)` qui prend un dictionnaire (participant → score numérique) et renvoie une **liste de noms** triée par score **décroissant**. En cas d’égalité de score, ordonnez les noms par ordre **alphabétique** croissant.
 
+## Archives d'examen
+
+Les pages ci-dessous reproduisent de **vrais sujets d'examen** des années passées. Elles servent à vous familiariser avec le style et le niveau attendus à l'évaluation, qui diffèrent souvent des exercices de séance (plus guidés, plus découpés).
+
+Ce ne sont pas des devoirs à rendre pour la séance 6 : travaillez-les comme un entraînement à l'examen.
+
+- [Examen du 17 janvier 2023](archive_examen_230117.html) : une application interactive (fiches étudiantes, menu, fichiers, dictionnaires)
+- [Examen du 31 août 2023](archive_examen_230831.html) : une application interactive (bons de commande, menu, fichiers, dictionnaires)
+- [Examen du 20 août 2024](archive_examen_240820.html) : quatre fonctions à écrire séparément (style plus proche des examens récents)
+
 <nav class="page-nav">
   <a href="../../index.html">Accueil</a>
   <a href="cours_seance_06.html">Slides</a>

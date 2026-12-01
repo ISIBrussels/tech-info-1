@@ -101,6 +101,12 @@ ul.format-eval {
   color: #ffffff;
 }
 
+.archive-meta {
+  margin: -0.5rem 0 1.5rem;
+  color: var(--color-secondary);
+  font-size: 0.95rem;
+}
+
 .site-footer {
   margin-top: 2.5rem;
   padding-top: 1rem;
