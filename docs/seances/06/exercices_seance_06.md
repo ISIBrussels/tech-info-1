@@ -135,6 +135,29 @@
 
 Écrivez une fonction `rank_by_score(scores)` qui prend un dictionnaire (participant → score numérique) et renvoie une **liste de noms** triée par score **décroissant**. En cas d’égalité de score, ordonnez les noms par ordre **alphabétique** croissant.
 
+## C. Archives d'examen
+
+### Consignes générales
+
+- Créez un fichier par exercice, nommés `exercise1.py`, `exercise2.py`, etc.
+- Placez tous les scripts Python sur la clef USB fournie pendant l'examen, dans un même dossier nommé `student_XXXXX` (remplacez `XXXXX` par votre matricule ; conservez le mot `student` tel quel).
+
+### Exercice 1
+
+Contenu à venir
+
+### Exercice 2
+
+Contenu à venir
+
+### Exercice 3
+
+Contenu à venir
+
+### Exercice 4
+
+Contenu à venir
+
 <nav class="page-nav">
   <a href="../../index.html">Accueil</a>
   <a href="cours_seance_06.html">Slides</a>
