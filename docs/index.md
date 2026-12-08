@@ -35,7 +35,7 @@ Vous y trouverez l'ensemble des ressources du cours et du laboratoire :
     </tr>
     <tr>
       <td>2</td>
-      <td><em>Casting</em>, structures conditionnelles, fonctions</td>
+      <td><em>Casting</em>, structures if elif else, fonctions</td>
       <td><a href="seances/02/cours_seance_02.md">Slides</a></td>
       <td><a href="seances/02/syllabus_seance_02.md">Syllabus</a></td>
       <td><a href="seances/02/quiz_seance_02.html">Quiz</a></td>
