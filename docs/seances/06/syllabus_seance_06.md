@@ -31,7 +31,7 @@ Pas d'indexation : `elements[i]` n'existe pas. On ne « modifie » pas un élém
 - `first.issubset(second)` : tous les éléments de `first` sont dans `second`
 - `first.issuperset(second)` : tous les éléments de `second` sont dans `first`
 
-### `set` : modifier en place
+### `set` : modifier
 
 - `add(obj)` / `discard(obj)` / `remove(obj)` (`remove` lève une erreur si absent)
 - `pop()` : retire un élément au hasard
@@ -97,7 +97,7 @@ d["hello"] = 55    # création de la paire
 
 Si la clef n'existe pas, `d[key]` **lève une erreur**.
 
-### `dict` : lire sans planter
+### `dict` : méthodes de lecture
 
 - `d.get(key)` : valeur associée ; **pas d'erreur** si la clef manque
 - `d.keys()` : itérable des clefs

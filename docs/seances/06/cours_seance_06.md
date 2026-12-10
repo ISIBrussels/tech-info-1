@@ -47,7 +47,7 @@ Pas d'indexation : `elements[i]` n'existe pas. On ne « modifie » pas un élém
 
 ---
 
-## `set` : modifier en place
+## `set` : modifier
 
 - `add(obj)` / `discard(obj)` / `remove(obj)` (`remove` lève une erreur si absent)
 - `pop()` : retire un élément au hasard
@@ -125,7 +125,7 @@ Si la clef n'existe pas, `d[key]` **lève une erreur**.
 
 ---
 
-## `dict` : lire sans planter
+## `dict` : méthodes de lecture
 
 - `d.get(key)` : valeur associée ; **pas d'erreur** si la clef manque
 - `d.keys()` : itérable des clefs
