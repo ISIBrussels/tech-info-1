@@ -146,25 +146,30 @@ Si la clef n'existe pas, `d[key]` **lève une erreur**.
 - `d.values()` : itérable des valeurs
 - `d.items()` : itérable de tuples `(clef, valeur)`
 
+```python
+for key, value in d.items():
+    print(key, value)
+```
+
 ---
 
 ## `dict` : méthodes d'ajout
 
-- `setdefault(key, default)` : ajoute seulement si la clef est absente ; renvoie toujours la valeur liée à `key`
+- `d.setdefault(key, default)` : ajoute seulement si la clef est absente ; renvoie toujours la valeur liée à `key`
 
 ---
 
 ## `dict` : méthodes de suppression
 
-- `pop(key)` : retire la paire
-- `popitem()` : retire la **dernière** paire ajoutée
-- `clear()` : vide
+- `d.pop(key)` : retire la paire
+- `d.popitem()` : retire la **dernière** paire ajoutée
+- `d.clear()` : vide
 
 ---
 
 ## `dict` : méthodes de modification
 
-- `update(pairs)` : souvent un autre dictionnaire
+- `d.update(pairs)` : souvent un autre dictionnaire
 
 ---
 
