@@ -39,34 +39,48 @@ Pas d'indexation : `elements[i]` n'existe pas. On ne « modifie » pas un élém
 
 ---
 
-## `set` : tests entre deux ensembles
+## `set` : méthodes de lecture
 
-- `first.isdisjoint(second)` : aucun élément en commun
-- `first.issubset(second)` : tous les éléments de `first` sont dans `second`
-- `first.issuperset(second)` : tous les éléments de `second` sont dans `first`
-
----
-
-## `set` : modifier
-
-- `add(obj)` / `discard(obj)` / `remove(obj)` (`remove` lève une erreur si absent)
-- `pop()` : retire un élément au hasard
-- `clear()` : vide
-- `update(second)` : union en place
-- `difference_update`, `intersection_update`, `symmetric_difference_update`
-
-Différence : dans `first` mais pas dans `second`. Différence **symétrique** : dans l'un ou l'autre, pas les deux.
+- `s.isdisjoint(other)` : aucun élément en commun
+- `s.issubset(other)` : tous les éléments de `s` sont dans `other`
+- `s.issuperset(other)` : tous les éléments de `other` sont dans `s`
 
 ---
 
-## `set` : renvoyer un nouvel ensemble
+## `set` : méthodes d'ajout
+
+- `s.add(x)` : ajoute l'élément `x`
+
+---
+
+## `set` : méthodes de suppression
+
+- `s.discard(x)` : retire `x` s'il est présent (pas d'erreur sinon)
+- `s.remove(x)` : retire `x` (erreur si absent)
+- `s.pop()` : retire un élément au hasard
+- `s.clear()` : vide l'ensemble
+
+---
+
+## `set` : méthodes de modification
+
+- `s.update(other)` : union en place
+- `s.difference_update(other)` : retire les éléments de `other`
+- `s.intersection_update(other)` : ne garde que l'intersection
+- `s.symmetric_difference_update(other)` : garde la différence symétrique
+
+Différence : dans `s` mais pas dans `other`. Différence **symétrique** : dans l'un ou l'autre, pas les deux.
+
+---
+
+## `set` : méthodes qui renvoient un nouvel ensemble
 
 Ne modifient pas les originaux :
 
-- `difference`
-- `intersection`
-- `symmetric_difference`
-- `union`
+- `s.difference(other)` : éléments de `s` absents de `other`
+- `s.intersection(other)` : éléments communs
+- `s.symmetric_difference(other)` : dans l'un ou l'autre, pas les deux
+- `s.union(other)` : tous les éléments des deux
 
 ---
 
