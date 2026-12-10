@@ -159,9 +159,7 @@ La fonction doit déterminer le coefficient de mode selon `operating_mode` :
 
 Puis calculer la `output_rpm` (vitesse de sortie) avec la formule :
 
-$$
-\mathrm{output\_rpm} = \frac{\mathrm{motor\_rpm}}{\mathrm{gear\_ratio}} \times \text{coefficient de mode}
-$$
+> `output_rpm` = (`motor_rpm` ÷ `gear_ratio`) × coefficient de mode
 
 La fonction doit renvoyer la `output_rpm` (type `float`), arrondie à 2 décimales.
 
