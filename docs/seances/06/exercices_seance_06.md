@@ -142,21 +142,155 @@
 - Créez un fichier par exercice, nommés `exercise1.py`, `exercise2.py`, etc.
 - Placez tous les scripts Python sur la clef USB fournie pendant l'examen, dans un même dossier nommé `student_XXXXX` (remplacez `XXXXX` par votre matricule ; conservez le mot `student` tel quel).
 
-### Exercice 1
+### Exercice 1 : `calculate_drive_speed`
 
-Contenu à venir
+Définissez la fonction `calculate_drive_speed`, devant avoir 3 paramètres :
 
-### Exercice 2
+- `motor_rpm` : type `float`. Vitesse du moteur, en tours par minute.
+- `gear_ratio` : type `float`. Rapport de réduction de la transmission (strictement positif).
+- `operating_mode` : type `str`. Mode de fonctionnement : `"eco"`, `"normal"` ou `"boost"`.
 
-Contenu à venir
+La fonction doit déterminer le coefficient de mode selon `operating_mode` :
 
-### Exercice 3
+- `"eco"` : coefficient 0,85 ;
+- `"normal"` : coefficient 1,00 ;
+- `"boost"` : coefficient 1,15.
 
-Contenu à venir
+Puis calculer la `output_rpm` (vitesse de sortie) avec la formule :
 
-### Exercice 4
+`output_rpm = (motor_rpm / gear_ratio) × coefficient_de_mode`
 
-Contenu à venir
+Classer ensuite l'entraînement dans une `speed_category` selon la `output_rpm` :
+
+- `"slow"` : vitesse strictement inférieure à 500 tr/min ;
+- `"medium"` : vitesse entre 500 tr/min et 1500 tr/min inclus ;
+- `"fast"` : vitesse strictement supérieure à 1500 tr/min.
+
+La fonction doit renvoyer un tuple contenant :
+
+- la `output_rpm` (type `float`), arrondie à 2 décimales ;
+- la `speed_category` (type `str`).
+
+#### Exemple
+
+Entrée :
+`motor_rpm = 3000.0`, `gear_ratio = 4.0`, `operating_mode = "normal"`
+
+Tuple en sortie :
+`(750.0, "medium")`
+
+### Exercice 2 : `process_student_grades`
+
+Définissez la fonction `process_student_grades`, qui doit avoir 2 paramètres :
+
+- `student_grades` : type `dict[str, list[int]]`. Les clefs sont les noms des étudiants, et les valeurs sont des listes d’entiers représentant leurs notes.
+- `min_passing_grade` : type `int`. La note minimale requise pour réussir.
+
+La fonction doit :
+
+- Calculer la moyenne de chaque étudiant.
+- Identifier les étudiants qui ont réussi (moyenne supérieure ou égale à `min_passing_grade`) et ceux qui ont échoué.
+
+La fonction doit renvoyer un `dict[str, dict[str, float | str]]` où chaque clef est le nom de l’étudiant. La valeur associée à chaque étudiant est un dictionnaire contenant deux clefs :
+
+- `"Average"` : la moyenne calculée de l’étudiant (arrondie à 2 décimales).
+- `"Status"` : une chaîne de caractères `"Passed"` ou `"Failed"`.
+
+#### Exemple
+
+`process_student_grades({"Alice": [12, 15, 10], "Bob": [8, 9, 7]}, 10)` devrait renvoyer :
+
+```python
+{
+  "Alice": {"Average": 12.33, "Status": "Passed"},
+  "Bob": {"Average": 8.00, "Status": "Failed"}
+}
+```
+
+### Exercice 3 : `format_address`
+
+Définissez la fonction `format_address` qui doit avoir 1 paramètre :
+
+- `address` : type `str`. Une chaîne de caractères représentant une adresse postale.
+
+Voici un exemple d’adresse mal formatée pouvant être envoyée en entrée de la fonction :
+
+`"150 RUE royale, bruxelles 1000"`
+
+Le format correct pour cet exemple est : `"Rue Royale 150, 1000 BRUXELLES"`
+
+Une adresse bien formatée doit :
+
+- Avoir une majuscule à chaque mot du nom de la rue
+- Un numéro de rue après le nom de la rue
+- Une virgule, suivi d’un espace après le numéro de rue
+- Un code postal de 4 chiffres
+- Un nom de commune écrit entièrement en majuscules
+
+Les adresses utilisées pour tester la fonction contiendront toujours la virgule (suivi d’un espace) pour séparer la partie « rue » de la partie « commune ».
+
+La fonction doit renvoyer un `str` contenant l’adresse formatée.
+
+### Exercice 4 : `analyze_workshop_operations`
+
+Définissez la fonction `analyze_workshop_operations`, devant avoir 2 paramètres :
+
+- `operations` : type `list` de `dict`. Chaque dictionnaire représente une opération avec les clefs `"part_name"`, `"quantity"` (type `int`), `"unit_price"` (type `int`) et `"operation_date"` (type `datetime.datetime`).
+- `reference_date` : type `datetime.datetime`. Date de référence pour les comparaisons.
+
+La fonction doit :
+
+- valider chaque opération :
+  - opération valide si `quantity > 0`, `unit_price > 0`, et `"operation_date"` est antérieure ou égale à `reference_date` ;
+  - opération invalide sinon ;
+- pour chaque opération valide :
+  - calculer `line_total = quantity * unit_price` ;
+  - attribuer une catégorie :
+    - `"small"` si `line_total < 5` ;
+    - `"medium"` si `5 <= line_total < 10` ;
+    - `"large"` si `line_total >= 10` ;
+- construire un dictionnaire `report` contenant :
+  - `"reference_date"` : la date de référence (type `datetime.datetime`) ;
+  - `"total_cost"` : somme des `line_total` des opérations valides ;
+  - `"valid_operations_count"` ;
+  - `"invalid_operations_count"` ;
+  - `"operations_in_reference_month"` : nombre d’opérations valides dont le mois et l’année de `"operation_date"` correspondent à ceux de `reference_date` ;
+  - `"by_category"` : dictionnaire des quantités par catégorie (`"small"`, `"medium"`, `"large"`).
+
+La fonction doit renvoyer un tuple contenant :
+
+- le dictionnaire `report` ;
+- un booléen indiquant s’il existe au moins une opération invalide.
+
+#### Exemple
+
+Entrée :
+
+```python
+operations = [
+    {"part_name": "bearing", "quantity": 2, "unit_price": 12, "operation_date": datetime(2026, 6, 10)},
+    {"part_name": "seal", "quantity": 3, "unit_price": 1, "operation_date": datetime(2026, 6, 1)},
+    {"part_name": "filter", "quantity": -1, "unit_price": 5, "operation_date": datetime(2026, 6, 5)},
+    {"part_name": "belt", "quantity": 1, "unit_price": 8, "operation_date": datetime(2026, 7, 1)},
+]
+reference_date = datetime(2026, 6, 15)
+```
+
+Tuple en sortie :
+
+```python
+(
+    {
+        "reference_date": datetime(2026, 6, 15),
+        "total_cost": 27,
+        "valid_operations_count": 2,
+        "invalid_operations_count": 2,
+        "operations_in_reference_month": 2,
+        "by_category": {"small": 1, "medium": 0, "large": 1},
+    },
+    True,
+)
+```
 
 <nav class="page-nav">
   <a href="../../index.html">Accueil</a>
