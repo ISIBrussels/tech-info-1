@@ -165,7 +165,7 @@ for key, value in d.items():
 
 ## `dict` : méthodes de suppression
 
-- `d.pop(key)` : retire la paire
+- `d.pop(key)` : retire la paire ; **erreur** si la clef manque ; avec un 2ᵉ argument, le renvoie (défaut) sans erreur
 - `d.popitem()` : retire la **dernière** paire ajoutée
 - `d.clear()` : vide
 
