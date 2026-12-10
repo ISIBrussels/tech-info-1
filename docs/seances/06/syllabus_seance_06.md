@@ -114,6 +114,10 @@ Si la clef n'existe pas, `d[key]` **lève une erreur**.
 - `d.values()` : itérable des valeurs
 - `d.items()` : itérable de tuples `(clef, valeur)`
 
+Les 3 méthodes qui renvoient des itérables servent à parcourir les éléments avec une boucle `for`.
+
+Exemple :
+
 ```python
 for key, value in d.items():
     print(key, value)
