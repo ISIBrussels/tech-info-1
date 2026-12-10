@@ -166,18 +166,15 @@ Classer ensuite l'entraînement dans une `speed_category` selon la `output_rpm` 
 - `"medium"` : vitesse entre 500 tr/min et 1500 tr/min inclus ;
 - `"fast"` : vitesse strictement supérieure à 1500 tr/min.
 
-La fonction doit renvoyer un tuple contenant :
-
-- la `output_rpm` (type `float`), arrondie à 2 décimales ;
-- la `speed_category` (type `str`).
+La fonction doit renvoyer uniquement la `speed_category` (type `str`).
 
 #### Exemple
 
 Entrée :
 `motor_rpm = 3000.0`, `gear_ratio = 4.0`, `operating_mode = "normal"`
 
-Tuple en sortie :
-`(750.0, "medium")`
+Chaîne en sortie :
+`"medium"`
 
 ---
 
