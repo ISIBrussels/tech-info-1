@@ -144,7 +144,8 @@
 
 ### Exercice 1 : Vitesse de sortie d'un entraînement
 
-Définissez la fonction `calculate_drive_speed`, devant avoir 3 paramètres :
+Définissez la fonction `calculate_drive_speed`.
+Cette fonction doit avoir 3 paramètres :
 
 - `motor_rpm` : type `float`. Vitesse du moteur, en tours par minute.
 - `gear_ratio` : type `float`. Rapport de réduction de la transmission (strictement positif).
@@ -180,7 +181,8 @@ Chaîne en sortie :
 
 ### Exercice 2 : Traitement des notes d'étudiants
 
-Définissez la fonction `process_student_grades`, devant avoir 2 paramètres :
+Définissez la fonction `process_student_grades`.
+Cette fonction doit avoir 2 paramètres :
 
 - `student_grades` : type `dict`. Les clefs sont des `str` (noms des étudiants) ; chaque valeur est une `list` d’`int` (notes de l’étudiant).
 - `min_passing_grade` : type `int`. Note minimale requise pour réussir.
@@ -222,7 +224,8 @@ Dictionnaire en sortie :
 
 ### Exercice 3 : Formatage d'adresse postale
 
-Définissez la fonction `format_address`, devant avoir 1 paramètre :
+Définissez la fonction `format_address`.
+Cette fonction doit avoir 1 paramètre :
 
 - `address` : type `str`. Adresse postale brute, potentiellement mal ordonnée ou mal capitalisée.
 
@@ -251,7 +254,8 @@ Chaîne en sortie :
 
 ### Exercice 4 : Analyse d'opérations atelier
 
-Définissez la fonction `analyze_workshop_operations`, devant avoir 2 paramètres :
+Définissez la fonction `analyze_workshop_operations`.
+Cette fonction doit avoir 2 paramètres :
 
 - `operations` : type `list` de `dict`. Chaque dictionnaire représente une opération avec les clefs `"part_name"`, `"quantity"` (type `int`), `"unit_price"` (type `int`) et `"operation_date"` (type `datetime.datetime`).
 - `reference_date` : type `datetime.datetime`. Date de référence pour les comparaisons.
