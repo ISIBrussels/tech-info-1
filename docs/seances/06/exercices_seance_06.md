@@ -246,67 +246,47 @@ Chaîne en sortie :
 
 ---
 
-### Exercice 4 : Analyse d'opérations atelier
+### Exercice 4 : Traitement d'une commande et du stock
 
-Définissez la fonction `analyze_workshop_operations`.
+Définissez la fonction `process_orders`.
 Cette fonction doit avoir 2 paramètres :
 
-- `operations` : type `list` de `dict`. Chaque dictionnaire représente une opération avec les clefs `"part_name"`, `"quantity"` (type `int`), `"unit_price"` (type `int`) et `"operation_date"` (type `datetime.datetime`).
-- `reference_date` : type `datetime.datetime`. Date de référence pour les comparaisons.
+- `order` : type `list` de `str`. Codes des produits commandés ; un même code peut apparaître plusieurs fois.
+- `stock` : type `dict`. Les clefs sont des `str` (codes produits) ; les valeurs sont des `int` (quantités disponibles).
 
 La fonction doit :
 
-- valider chaque opération :
-  - opération valide si `quantity > 0`, `unit_price > 0`, et `"operation_date"` est antérieure ou égale à `reference_date` ;
-  - opération invalide sinon ;
-- pour chaque opération valide :
-  - calculer `line_total = quantity * unit_price` ;
-  - attribuer une catégorie :
-    - `"small"` si `line_total < 5` ;
-    - `"medium"` si `5 <= line_total < 10` ;
-    - `"large"` si `line_total >= 10` ;
-- construire un dictionnaire `report` contenant :
-  - `"reference_date"` : la date de référence (type `datetime.datetime`) ;
-  - `"total_cost"` : somme des `line_total` des opérations valides ;
-  - `"valid_operations_count"` ;
-  - `"invalid_operations_count"` ;
-  - `"operations_in_reference_month"` : nombre d’opérations valides dont le mois et l’année de `"operation_date"` correspondent à ceux de `reference_date` ;
-  - `"by_category"` : dictionnaire des quantités par catégorie (`"small"`, `"medium"`, `"large"`).
+- parcourir les produits de `order` dans l’ordre ;
+- pour chaque produit, si le stock correspondant est strictement supérieur à `0`, décrémenter cette quantité de `1` dans `stock` (le produit est servi) ;
+- sinon, considérer le produit comme indisponible ;
+- renvoyer la liste des codes de produits indisponibles, dans l’ordre où ils ont été rencontrés dans `order`.
 
-La fonction doit renvoyer un tuple contenant :
+Le dictionnaire `stock` est modifié en place. Les produits absents de `stock` sont traités comme indisponibles (stock insuffisant).
 
-- le dictionnaire `report` ;
-- un booléen indiquant s’il existe au moins une opération invalide.
+La fonction doit renvoyer cette liste (type `list` de `str`).
 
 #### Exemple
 
 Entrée :
 
 ```python
-operations = [
-    {"part_name": "bearing", "quantity": 2, "unit_price": 12, "operation_date": datetime(2026, 6, 10)},
-    {"part_name": "seal", "quantity": 3, "unit_price": 1, "operation_date": datetime(2026, 6, 1)},
-    {"part_name": "filter", "quantity": -1, "unit_price": 5, "operation_date": datetime(2026, 6, 5)},
-    {"part_name": "belt", "quantity": 1, "unit_price": 8, "operation_date": datetime(2026, 7, 1)},
-]
-reference_date = datetime(2026, 6, 15)
+order = ["A1", "B2", "A1", "C3", "B2"]
+stock = {"A1": 1, "B2": 2, "C3": 0}
 ```
 
-Tuple en sortie :
+Après l’appel, `stock` vaut :
 
 ```python
-(
-    {
-        "reference_date": datetime(2026, 6, 15),
-        "total_cost": 27,
-        "valid_operations_count": 2,
-        "invalid_operations_count": 2,
-        "operations_in_reference_month": 2,
-        "by_category": {"small": 1, "medium": 0, "large": 1},
-    },
-    True,
-)
+{"A1": 0, "B2": 1, "C3": 0}
 ```
+
+Liste en sortie :
+
+```python
+["A1", "C3"]
+```
+
+(Explication : le premier `"A1"` est servi, le second `"A1"` ne l’est plus ; `"C3"` a un stock à `0` ; les deux `"B2"` sont servis.)
 
 <nav class="page-nav">
   <a href="../../index.html">Accueil</a>
