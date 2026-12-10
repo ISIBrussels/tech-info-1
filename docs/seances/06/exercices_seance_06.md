@@ -142,7 +142,7 @@
 - Créez un fichier par exercice, nommés `exercise1.py`, `exercise2.py`, etc.
 - Placez tous les scripts Python sur la clef USB fournie pendant l'examen, dans un même dossier nommé `student_XXXXX` (remplacez `XXXXX` par votre matricule ; conservez le mot `student` tel quel).
 
-### Exercice 1 : `calculate_drive_speed`
+### Exercice 1 : Vitesse de sortie d'un entraînement
 
 Définissez la fonction `calculate_drive_speed`, devant avoir 3 paramètres :
 
@@ -179,59 +179,80 @@ Entrée :
 Tuple en sortie :
 `(750.0, "medium")`
 
-### Exercice 2 : `process_student_grades`
+---
 
-Définissez la fonction `process_student_grades`, qui doit avoir 2 paramètres :
+### Exercice 2 : Traitement des notes d'étudiants
 
-- `student_grades` : type `dict[str, list[int]]`. Les clefs sont les noms des étudiants, et les valeurs sont des listes d’entiers représentant leurs notes.
-- `min_passing_grade` : type `int`. La note minimale requise pour réussir.
+Définissez la fonction `process_student_grades`, devant avoir 2 paramètres :
+
+- `student_grades` : type `dict`. Les clefs sont des `str` (noms des étudiants) ; chaque valeur est une `list` d’`int` (notes de l’étudiant).
+- `min_passing_grade` : type `int`. Note minimale requise pour réussir.
 
 La fonction doit :
 
-- Calculer la moyenne de chaque étudiant.
-- Identifier les étudiants qui ont réussi (moyenne supérieure ou égale à `min_passing_grade`) et ceux qui ont échoué.
+- pour chaque étudiant, calculer sa moyenne arithmétique à partir de sa liste de notes ;
+- arrondir chaque moyenne à 2 décimales ;
+- déterminer le statut de chaque étudiant :
+  - `"Passed"` si la moyenne est supérieure ou égale à `min_passing_grade` ;
+  - `"Failed"` sinon ;
+- construire un dictionnaire résultat dont :
+  - chaque clef est le nom de l’étudiant ;
+  - chaque valeur est un dictionnaire contenant exactement deux clefs :
+    - `"Average"` : la moyenne (type `float`) ;
+    - `"Status"` : `"Passed"` ou `"Failed"` (type `str`).
 
-La fonction doit renvoyer un `dict[str, dict[str, float | str]]` où chaque clef est le nom de l’étudiant. La valeur associée à chaque étudiant est un dictionnaire contenant deux clefs :
-
-- `"Average"` : la moyenne calculée de l’étudiant (arrondie à 2 décimales).
-- `"Status"` : une chaîne de caractères `"Passed"` ou `"Failed"`.
+La fonction doit renvoyer ce dictionnaire (type `dict`).
 
 #### Exemple
 
-`process_student_grades({"Alice": [12, 15, 10], "Bob": [8, 9, 7]}, 10)` devrait renvoyer :
+Entrée :
+
+```python
+student_grades = {"Alice": [12, 15, 10], "Bob": [8, 9, 7]}
+min_passing_grade = 10
+```
+
+Dictionnaire en sortie :
 
 ```python
 {
-  "Alice": {"Average": 12.33, "Status": "Passed"},
-  "Bob": {"Average": 8.00, "Status": "Failed"}
+    "Alice": {"Average": 12.33, "Status": "Passed"},
+    "Bob": {"Average": 8.00, "Status": "Failed"},
 }
 ```
 
-### Exercice 3 : `format_address`
+---
 
-Définissez la fonction `format_address` qui doit avoir 1 paramètre :
+### Exercice 3 : Formatage d'adresse postale
 
-- `address` : type `str`. Une chaîne de caractères représentant une adresse postale.
+Définissez la fonction `format_address`, devant avoir 1 paramètre :
 
-Voici un exemple d’adresse mal formatée pouvant être envoyée en entrée de la fonction :
+- `address` : type `str`. Adresse postale brute, potentiellement mal ordonnée ou mal capitalisée.
 
+Les adresses de test contiennent toujours une virgule suivie d’un espace (`", "`) qui sépare la partie « rue » de la partie « commune ».
+
+La fonction doit produire une adresse normalisée qui respecte toutes les règles suivantes :
+
+- le nom de la rue a une majuscule en tête de chaque mot ;
+- le numéro de rue apparaît après le nom de la rue (s’il était placé avant, le réordonner) ;
+- après le numéro de rue : une virgule, puis un espace ;
+- un code postal de 4 chiffres ;
+- le nom de la commune est écrit entièrement en majuscules ;
+- dans la partie commune, le code postal précède le nom de la commune (s’ils étaient inversés, les réordonner).
+
+La fonction doit renvoyer l’adresse formatée (type `str`).
+
+#### Exemple
+
+Entrée :
 `"150 RUE royale, bruxelles 1000"`
 
-Le format correct pour cet exemple est : `"Rue Royale 150, 1000 BRUXELLES"`
+Chaîne en sortie :
+`"Rue Royale 150, 1000 BRUXELLES"`
 
-Une adresse bien formatée doit :
+---
 
-- Avoir une majuscule à chaque mot du nom de la rue
-- Un numéro de rue après le nom de la rue
-- Une virgule, suivi d’un espace après le numéro de rue
-- Un code postal de 4 chiffres
-- Un nom de commune écrit entièrement en majuscules
-
-Les adresses utilisées pour tester la fonction contiendront toujours la virgule (suivi d’un espace) pour séparer la partie « rue » de la partie « commune ».
-
-La fonction doit renvoyer un `str` contenant l’adresse formatée.
-
-### Exercice 4 : `analyze_workshop_operations`
+### Exercice 4 : Analyse d'opérations atelier
 
 Définissez la fonction `analyze_workshop_operations`, devant avoir 2 paramètres :
 
