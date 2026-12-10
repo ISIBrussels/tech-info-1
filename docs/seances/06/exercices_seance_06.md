@@ -161,21 +161,15 @@ Puis calculer la `output_rpm` (vitesse de sortie) avec la formule :
 
 `output_rpm = (motor_rpm / gear_ratio) × coefficient_de_mode`
 
-Classer ensuite l'entraînement dans une `speed_category` selon la `output_rpm` :
-
-- `"slow"` : vitesse strictement inférieure à 500 tr/min ;
-- `"medium"` : vitesse entre 500 tr/min et 1500 tr/min inclus ;
-- `"fast"` : vitesse strictement supérieure à 1500 tr/min.
-
-La fonction doit renvoyer uniquement la `speed_category` (type `str`).
+La fonction doit renvoyer la `output_rpm` (type `float`), arrondie à 2 décimales.
 
 #### Exemple
 
 Entrée :
 `motor_rpm = 3000.0`, `gear_ratio = 4.0`, `operating_mode = "normal"`
 
-Chaîne en sortie :
-`"medium"`
+Valeur en sortie :
+`750.0`
 
 ---
 
