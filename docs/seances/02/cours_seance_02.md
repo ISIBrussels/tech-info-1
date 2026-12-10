@@ -271,7 +271,7 @@ Utile pour « réserver » le nom d'une fonction dont le corps sera écrit plus 
 
 En C++ : `const int myConstant` ; réaffecter lève une erreur.
 
-**En Python, il n'y a pas de vraie constante** : aucun mot-clé n'empêche la réaffectation.
+**En Python, il n'y a pas de vraie constante** : aucun mot-clef n'empêche la réaffectation.
 
 Convention : nom **en majuscules** (`DAYS_OF_WEEK`, `ALPHABET_LOWERCASE`) pour indiquer aux autres (et à soi-même) de ne pas modifier cette variable.
 

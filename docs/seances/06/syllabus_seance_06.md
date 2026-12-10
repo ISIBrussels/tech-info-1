@@ -104,13 +104,19 @@ Si la clef n'existe pas, `d[key]` **lève une erreur**.
 - `d.values()` : itérable des valeurs
 - `d.items()` : itérable de tuples `(clef, valeur)`
 
-### `dict` : ajouter / modifier / retirer
+### `dict` : méthodes d'ajout
 
 - `setdefault(key, default)` : ajoute seulement si la clef est absente ; renvoie toujours la valeur liée à `key`
-- `update(pairs)` : souvent un autre dictionnaire
+
+### `dict` : méthodes de suppression
+
 - `pop(key)` : retire la paire
 - `popitem()` : retire la **dernière** paire ajoutée
 - `clear()` : vide
+
+### `dict` : méthodes de modification
+
+- `update(pairs)` : souvent un autre dictionnaire
 
 ### Copie et `fromkeys`
 
@@ -119,7 +125,9 @@ Si la clef n'existe pas, `d[key]` **lève une erreur**.
 
 `fromkeys` est un **constructeur** : on l'appelle en général sur la classe `dict`, pas sur une instance (le dict renvoyé ne dépend pas de celle-ci).
 
-## Deux parties d'un fichier Python
+## Structuration d'un script Python
+
+On structure un script en **2 parties** :
 
 1. **Définitions** de fonctions
 2. Le **programme** qui « fait quelque chose »
