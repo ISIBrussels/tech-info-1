@@ -157,9 +157,7 @@ La fonction doit déterminer le coefficient de mode selon `operating_mode` :
 - `"normal"` : coefficient 1,00 ;
 - `"boost"` : coefficient 1,15.
 
-Puis calculer la `output_rpm` (vitesse de sortie) avec la formule :
-
-`output_rpm = (motor_rpm / gear_ratio) × coefficient_de_mode`
+Puis calculer la `output_rpm` (vitesse de sortie) : le quotient de `motor_rpm` par `gear_ratio`, multiplié par le coefficient de mode.
 
 La fonction doit renvoyer la `output_rpm` (type `float`), arrondie à 2 décimales.
 
