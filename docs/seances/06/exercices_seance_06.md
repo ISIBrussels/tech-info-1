@@ -65,7 +65,7 @@
 
 ### 13. Gestion d’un inventaire
 
-Écrivez une fonction `update_inventory(inventory, action, item, quantity=0)` qui prend un dictionnaire d’inventaire (produit → quantité), une action parmi `"add"`, `"remove"` et `"update"`, un nom de produit et une quantité optionnelle. La fonction met à jour l’inventaire en place selon l’action.
+Écrivez une fonction `update_inventory(inventory, action, item, quantity=1)` qui prend un dictionnaire d’inventaire (produit → quantité), une action parmi `"add"`, `"remove"` et `"update"`, un nom de produit et une quantité optionnelle. La fonction met à jour l’inventaire en place : `"add"` ajoute `quantity` à la quantité du produit, `"remove"` en retire `quantity`, et `"update"` remplace la quantité du produit par `quantity`.
 
 ### 14. Fusion de commandes
 
